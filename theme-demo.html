@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>frm-designer-iframe</title>
+	<link rel="stylesheet" type="text/css" href="https://nielssp.github.io/classic-stylesheets/layout.css">
+	<link id="theme-link" rel="stylesheet" type="text/css" href="https://nielssp.github.io/classic-stylesheets/themes/win9x/theme.css">
+  <style id="themed"></style>
+	<style>
+		body {padding: 20px; background: teal; font-family: Arial, Helvetica, sans-serif; font-size: 12px;}
+		.example {
+			background: var(--window-bg);
+			padding: 10px 20px;
+
+		}
+		section {max-width: 600px;}
+		summary.button {
+			border: none !important;
+			box-shadow: none !important;
+			max-width: 180px;
+			text-align: left;
+			font-size: small;
+			color: #555;
+		}
+		svg00 {
+			width: 100px; height: auto;
+			margin: 5px;
+      transform: scale(10);
+      transform-origin: top left;
+      pointer-events: none;
+		}
+    :root{
+      --a: red;
+      --b: 'blue';
+      --c: 'lime';      
+      --svg0: (<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 0h7v1h-6v6h-1v-7z' fill='var(--a)'/><path d='M7 0h1v8h-8v-1h7v-7z' fill='%23000000'/><path d='M1 1h5v1h-4v4h-1v-5z' fill='%23C8C680'/><path d='M6 1h1v6h-6v-1h5v-5z' fill='%23979542'/><path d='M2 2h4v4h-4v-4z' fill='%23C8C680'/></svg>);
+
+      /* --svg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8px' height='8px'  %3e%3cpath d='M0 0h7v1h-6v6h-1v-7z' fill='rgb(227 226 191)'/%3e%3cpath d='M7 0h1v8h-8v-1h7v-7z' fill='rgb(0 0 0)'/%3e%3cpath d='M1 1h5v1h-4v4h-1v-5z' fill='rgb(200 198 128)'/%3e%3cpath d='M6 1h1v6h-6v-1h5v-5z' fill='rgb(151 149 66)'/%3e%3cpath d='M2 2h4v4h-4v-4z' fill='rgb(200 198 128)'/%3e%3c/svg%3e"); */
+
+      /* --all: url(var(--a)var(--b)); */
+      --svg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 0h7v1h-6v6h-1v-7z' fill='%23E3E2BF'/><path d='M7 0h1v8h-8v-1h7v-7z' fill='%23000000'/><path d='M1 1h5v1h-4v4h-1v-5z' fill='%23C8C680'/><path d='M6 1h1v6h-6v-1h5v-5z' fill='%23979542'/><path d='M2 2h4v4h-4v-4z' fill='%23C8C680'/></svg>");
+      /* --svg: url(data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M7 0h1v8h-8v-1h7v-7z' fill='orange'/><path d='M1 1h5v1h-4v4h-1v-5z' fill='%23C8C680'/><path d='M6 1h1v6h-6v-1h5v-5z' fill='%23979542'/><path d='M2 2h4v4h-4v-4z' fill='%23C8C680'/></svg>); */
+      /* --svg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 0h7v1h-6v6h-1v-7z' fill='"var(--a)"'/><path d='M7 0h1v8h-8v-1h7v-7z' fill='"var(--b)"'/><path d='M1 1h5v1h-4v4h-1v-5z' fill='"var(--c)"'/><path d='M6 1h1v6h-6v-1h5v-5z' fill='"var(--a)"'/><path d='M2 2h4v4h-4v-4z' fill='"var(--b)"'/></svg>"); */
+      /* --svg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 0h7v1h-6v6h-1v-7z' fill='" var(--a) "'/><path d='M7 0h1v8h-8v-1h7v-7z' fill='%23000000'/><path d='M1 1h5v1h-4v4h-1v-5z' fill='%23C8C680'/><path d='M6 1h1v6h-6v-1h5v-5z' fill='%23979542'/><path d='M2 2h4v4h-4v-4z' fill='%23C8C680'/></svg>"); */
+      /* --svg: url(data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 0h7v1h-6v6h-1v-7z' fill='var(--a)'/><path d='M7 0h1v8h-8v-1h7v-7z' fill='%23000000'/><path d='M1 1h5v1h-4v4h-1v-5z' fill='%23C8C680'/><path d='M6 1h1v6h-6v-1h5v-5z' fill='%23979542'/><path d='M2 2h4v4h-4v-4z' fill='%23C8C680'/></svg>); */
+      /* --svg: url(data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 0h7v1h-6v6h-1v-7z' fill=var(--b)/><path d='M7 0h1v8h-8v-1h7v-7z' fill='%23000000'/><path d='M1 1h5v1h-4v4h-1v-5z' fill='%23C8C680'/><path d='M6 1h1v6h-6v-1h5v-5z' fill='%23979542'/><path d='M2 2h4v4h-4v-4z' fill='%23C8C680'/></svg>); */
+    }
+    /* body::before{} */
+    div.calc{
+      /* content: var(--a) + var(--b) + var(--c); */
+      /* content: var(--a)var(--b); */
+      border:2px solid blue;
+border-image: var(--svg) 2/2px;
+  background-image: var(--svg0) ;
+      /* background-image: url(var(--svg)); */
+      width: 50px;
+      height: 50px;
+      display: inline-block;
+    }
+
+    @function --buildBorderImage(--color) {
+  result: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><rect width='30' height='30' fill='"  --color "'/></svg>");
+}
+
+:root {
+  --red: gold;
+  --border-img: --buildBorderImage(var(--red));
+}
+
+div.calc,
+.element {
+  /* background-image: var(--border-img); */
+  background-image: url(#onlined);
+}
+	</style>
+
+  </head>
+  <body>
+    <div id="parent">
+      <!-- <button id="test1">Update !</button> -->
+      
+      
+      <style>
+        div.calc{background-image: url("%23onlined");background-repeat: repeat; text-align:right;}
+        button {
+          /* display: none; */
+        }
+        </style>
+
+</div>
+
+<p>
+      <svg id="onlined" xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 0h7v1h-6v6h-1v-7z' fill='var(--a)'/><path d='M7 0h1v8h-8v-1h7v-7z' fill='%23000000'/><path d='M1 1h5v1h-4v4h-1v-5z' fill='%23C8C680'/><path d='M6 1h1v6h-6v-1h5v-5z' fill='%23979542'/><path d='M2 2h4v4h-4v-4z' fill='%23C8C680'/></svg>
+
+    </p>
+    <div class="calc"></div>
+
+    <h1>.</h1>
+    <div>
+      <!-- <button class="" onclick="() => apply2('denim.theme')">Denim</button> -->
+      <button class="themer" data-theme="denim.theme">Denim</button>
+      <button class="themer" data-theme="dafodil.theme">Dafodil</button>
+      <button class="themer" data-theme="honey.theme">Honey</button>
+      <button class="themer" data-theme="underw.theme">underwater</button>
+      <button class="themer" data-theme="window1.theme">w1</button>
+      <button class="themer" data-theme="window2.theme">w2</button>
+      <button class="themer" data-theme="jungle.theme">Jungle</button>
+      <button class="themer" data-theme="vista-esque-midnight.theme">Vista Esque Midnight</button>
+
+    </div>
+		<section>
+              <h2>Buttons</h2>
+              <div>
+                <div class="example">
+                  <button>OK</button>
+                <details><summary class="button">Show Code</summary><pre class="input readonly"><code>&lt;button&gt;OK&lt;/button&gt;</code></pre></details></div>
+                <div class="example">
+                  <button disabled="">Disabled</button>
+                <details><summary class="button">Show Code</summary><pre class="input readonly"><code>&lt;button disabled=""&gt;Disabled&lt;/button&gt;</code></pre></details></div>
+                <div class="example">
+                  <div class="flex-row gap">
+                    <div class="button">Default</div>
+                    <div class="button disabled">Disabled</div>
+                    <div class="button primary">Primary</div>
+                    <div class="button focus">Focus</div>
+                    <div class="button active">Active</div>
+                  </div>
+                <details><summary class="button">Show Code</summary><pre class="input readonly"><code>&lt;div class="flex-row gap"&gt;
+  &lt;div class="button"&gt;Default&lt;/div&gt;
+  &lt;div class="button disabled"&gt;Disabled&lt;/div&gt;
+  &lt;div class="button primary"&gt;Primary&lt;/div&gt;
+  &lt;div class="button focus"&gt;Focus&lt;/div&gt;
+  &lt;div class="button active"&gt;Active&lt;/div&gt;
+&lt;/div&gt;</code></pre></details></div>
+              </div>
+            </section>
+
+		<section>
+              <h2>Panels</h2>
+              <div>
+                <div class="example">
+                  <div class="raised padding">
+                    Raised
+                  </div>
+                <details><summary class="button">Show Code</summary><pre class="input readonly"><code>&lt;div class="raised padding"&gt;
+  Raised
+&lt;/div&gt;</code></pre></details></div>
+                <div class="example">
+                  <div class="lowered padding">
+                    Lowered
+                  </div>
+                <details><summary class="button">Show Code</summary><pre class="input readonly"><code>&lt;div class="lowered padding"&gt;
+  Lowered
+&lt;/div&gt;</code></pre></details></div>
+			<div class="example">
+                  <fieldset class="padding">
+                    <legend>Legend</legend>
+                    <form class="flex-row gap align-center" onsubmit="return false">
+                      <label for="fieldset-input">Save</label>
+                      <input type="text" id="fieldset-input">
+                      <button type="submit">Save</button>
+                    </form>
+                  </fieldset>
+                <details><summary class="button">Show Code</summary><pre class="input readonly"><code>&lt;fieldset class="padding"&gt;
+  &lt;legend&gt;Legend&lt;/legend&gt;
+  &lt;form class="flex-row gap align-center" onsubmit="return false"&gt;
+    &lt;label for="fieldset-input"&gt;Save&lt;/label&gt;
+    &lt;input type="text" id="fieldset-input"&gt;
+    &lt;button type="submit"&gt;Save&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/fieldset&gt;</code></pre></details></div>
+                <div class="example">
+                  <div class="raised flex-row">
+                    <div class="lowered padding grow">
+                      Panel
+                    </div>
+                    <div class="lowered padding grow">
+                      Panel
+                    </div>
+                    <div class="lowered padding grow">
+                      Panel
+                    </div>
+                  </div>
+                <details><summary class="button">Show Code</summary><pre class="input readonly"><code>&lt;div class="raised flex-row"&gt;
+  &lt;div class="lowered padding grow"&gt;
+    Panel
+  &lt;/div&gt;
+  &lt;div class="lowered padding grow"&gt;
+    Panel
+  &lt;/div&gt;
+  &lt;div class="lowered padding grow"&gt;
+    Panel
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details></div>
+              </div>
+			  
+            </section>
+
+		<section>
+              <h2>Icon grids</h2>
+              <div>
+                <div class="example">
+                  <div class="list" style="max-height: 100px;" role="listbox" aria-multiselectable="true">
+                    <div class="icon-grid">
+                      <div class="icon" role="option" tabindex="0">
+                        <img src="icons/network.png">
+                        <div class="icon-label">Network Neighborhood</div>
+                      </div>
+                      <div class="icon" role="option" tabindex="-1">
+                        <img src="icons/home.png">
+                        <div class="icon-label">My Documents</div>
+                      </div>
+                      <div class="icon" role="option" tabindex="-1">
+                        <img src="icons/text.png">
+                        <div class="icon-label">New Text Document.txt</div>
+                      </div>
+                      <div class="icon" role="option" tabindex="-1">
+                        <img src="icons/text.png">
+                        <div class="icon-label">New Text Document (2).txt</div>
+                      </div>
+                      <div class="icon" role="option" tabindex="-1">
+                        <img src="icons/text.png">
+                        <div class="icon-label">New Text Document (3).txt</div>
+                      </div>
+                      <div class="icon" role="option" tabindex="-1">
+                        <img src="icons/image.png">
+                        <div class="icon-label">New Bitmap Image.bmp</div>
+                      </div>
+                      <div class="icon" role="option" tabindex="-1">
+                        <img src="icons/image.png">
+                        <div class="icon-label">New Bitmap Image (2).bmp</div>
+                      </div>
+                      <div class="icon" role="option" tabindex="-1">
+                        <img src="icons/image.png">
+                        <div class="icon-label">New Bitmap Image (3).bmp</div>
+                      </div>
+                      <div class="icon" role="option" tabindex="-1">
+                        <img src="icons/trash-full.png">
+                        <div class="icon-label">Recycle Bin</div>
+                      </div>
+                    </div>
+                  </div>
+                <details><summary class="button">Show Code</summary><pre class="input readonly"><code>&lt;div class="list" style="max-height: 200px;" role="listbox" aria-multiselectable="true"&gt;
+  &lt;div class="icon-grid"&gt;
+    &lt;div class="icon" role="option"&gt;
+      &lt;img src="icons/network.png"&gt;
+      &lt;div class="icon-label"&gt;Network Neighborhood&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="icon" role="option"&gt;
+      &lt;img src="icons/home.png"&gt;
+      &lt;div class="icon-label"&gt;My Documents&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="icon" role="option"&gt;
+      &lt;img src="icons/text.png"&gt;
+      &lt;div class="icon-label"&gt;New Text Document.txt&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="icon" role="option"&gt;
+      &lt;img src="icons/text.png"&gt;
+      &lt;div class="icon-label"&gt;New Text Document (2).txt&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="icon" role="option"&gt;
+      &lt;img src="icons/text.png"&gt;
+      &lt;div class="icon-label"&gt;New Text Document (3).txt&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="icon" role="option"&gt;
+      &lt;img src="icons/image.png"&gt;
+      &lt;div class="icon-label"&gt;New Bitmap Image.bmp&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="icon" role="option"&gt;
+      &lt;img src="icons/image.png"&gt;
+      &lt;div class="icon-label"&gt;New Bitmap Image (2).bmp&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="icon" role="option"&gt;
+      &lt;img src="icons/image.png"&gt;
+      &lt;div class="icon-label"&gt;New Bitmap Image (3).bmp&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="icon" role="option"&gt;
+      &lt;img src="icons/trash-full.png"&gt;
+      &lt;div class="icon-label"&gt;Recycle Bin&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details></div>
+              </div>
+            </section>
+
+    <script src="/tools/ini/riset.js" ></script>
+  </body>
+</html>

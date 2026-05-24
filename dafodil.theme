@@ -1,0 +1,33 @@
+ActiveBorder=200 198 128
+ActiveTitle=190 181 1
+AppWorkspace=151 149 66
+Background=243 241 175
+
+ButtonAlternateFace=192 192 192
+ButtonDkShadow=0 0 0
+ButtonFace=200 198 128
+ButtonHilight=227 226 191
+ButtonLight=200 198 128
+ButtonShadow=151 149 66
+ButtonText=0 0 0
+
+GradientActiveTitle=206 175 0
+GradientInactiveTitle=203 201 124
+GrayText=151 149 66
+Hilight=154 152 63
+HilightText=255 255 255
+HotTrackingColor=0 0 128
+InactiveBorder=200 198 128
+InactiveTitle=151 149 66
+InactiveTitleText=192 192 192
+InfoText=0 0 0
+InfoWindow=255 255 225
+Menu=200 198 128
+MenuBar=192 192 192
+MenuHilight=0 0 128
+MenuText=0 0 0
+Scrollbar=227 226 191
+TitleText=255 255 255
+Window=255 255 255
+WindowFrame=0 0 0
+WindowText=0 0 0
