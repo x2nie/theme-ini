@@ -1,0 +1,168 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Conic Scrollbar Arrow</title>
+
+<style>
+:root {
+  --ScrollWidth: 16px;
+  /* --ArrowSize: calc(var(--ScrollWidth) * 0.5); */
+  /* --ArrowHalf: calc(var(--ScrollWidth) * 0.25); */
+      --ox: 0px;
+    --oy: 0px;
+    --ArrowSize: calc(var(--ScrollWidth) * 0.5 + 2px);
+    --ArrowHalf: calc(var(--ScrollWidth) * 0.25 + 1px);
+
+  --ArrowColor: #333;
+  --ButtonFace: silver;
+}
+
+body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+/* ===== SCROLLBAR WRAPPER ===== */
+.scrollbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+/* ===== BUTTON BASE ===== */
+.scrollbar button {
+  width: var(--ScrollWidth);
+  height: var(--ScrollWidth);
+  border: 1px solid gray;
+  background: var(--ButtonFace);
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+/* =========================================================
+   LEFT ARROW (◀) - CONIC
+========================================================= */
+.scrollbar button:first-child {
+  background:
+    conic-gradient(
+      at calc(80% - 1px + var(--ox)) 100% ,
+      var(--ButtonFace) 180deg,
+      transparent 180deg
+    )
+    center
+    / var(--ArrowSize) var(--ArrowSize) no-repeat,
+
+    conic-gradient(
+      from 45deg at calc(20% + var(--ox)) calc(50% + var(--oy)),
+      var(--ArrowColor) 0 25%,
+      transparent 0 100%
+    )
+    center / var(--ArrowSize) var(--ArrowSize) no-repeat,
+
+    var(--ButtonFace)
+    /* linear-gradient( yellow)
+    center
+    / var(--ArrowSize) var(--ArrowSize) no-repeat,
+    var(--ButtonFace) */;
+}
+
+/* =========================================================
+   RIGHT ARROW (▶) - CONIC
+========================================================= */
+.scrollbar button:last-child {
+  background:
+    conic-gradient(
+      at calc(20% + 1px + var(--ox)) 100% ,
+      transparent 180deg,
+      var(--ButtonFace) 180deg
+    )
+     center
+    / var(--ArrowSize) var(--ArrowSize) no-repeat,
+    
+    conic-gradient(
+      from -135deg at calc(80% + var(--ox)) calc(50% + var(--oy)),
+      var(--ArrowColor) 0 25%,
+      transparent 0 100%
+    )
+    /* right 10% top calc(100% - var(--ArrowSize) / 2)  */
+    center
+    / var(--ArrowSize) var(--ArrowSize) no-repeat,
+
+    var(--ButtonFace)
+    /* linear-gradient( lime,lime)
+    right 10% center
+    / var(--ArrowSize) var(--ArrowSize) no-repeat,
+    var(--ButtonFace) */;
+}
+
+/* active press feel */
+.scrollbar button:active {
+  /* transform: translateY(1px); */
+  --ox: 1px;
+  --oy: 1px;
+}
+
+/* ===== TRACK ===== */
+.scrollbar-track {
+  flex: 1;
+  height: calc(var(--ScrollWidth) * 0.6);
+  background: #ddd;
+  position: relative;
+}
+
+.scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #999;
+}
+
+/* ===== CONTROL ===== */
+.panel {
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h3>Conic Gradient Scrollbar Arrow</h3>
+
+<div class="panel">
+  <label>
+    ScrollWidth:
+    <input id="range" type="range" min="12" max="64" value="16">
+    <span id="val">16</span>px
+  </label>
+</div>
+
+<div class="scrollbar horizontal">
+  <button></button>
+
+  <div class="scrollbar-track">
+    <div class="scrollbar-thumb" style="left:30%; width:30%;"></div>
+  </div>
+
+  <button></button>
+</div>
+
+<script>
+const root = document.documentElement;
+const range = document.getElementById('range');
+const val = document.getElementById('val');
+
+function update() {
+  const v = range.value;
+  root.style.setProperty('--ScrollWidth', v + 'px');
+  val.textContent = v;
+}
+
+range.addEventListener('input', update);
+update();
+</script>
+
+</body>
+</html>

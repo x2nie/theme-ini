@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Scrollbar Arrow Playground</title>
+
+<style>
+:root {
+  --ScrollWidth: 16px;
+  --ArrowSize: calc(var(--ScrollWidth) * 0.35);
+  --ButtonFace: #e0e0e0;
+  --ArrowColor: #333;
+}
+
+/* ===== DEMO WRAPPER ===== */
+body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+/* ===== SCROLLBAR MOCK ===== */
+.scrollbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+/* BUTTON BASE */
+.scrollbar button {
+  width: var(--ScrollWidth);
+  height: var(--ScrollWidth);
+  background: var(--ButtonFace);
+  border: 1px solid #aaa;
+  padding: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+/* ===== LEFT ARROW ===== */
+.scrollbar button:first-child {
+  background:
+    linear-gradient(-45deg, transparent 50%, var(--ArrowColor) 50%)
+      center / var(--ArrowSize) var(--ArrowSize) no-repeat,
+    linear-gradient(45deg, transparent 50%, var(--ArrowColor) 50%)
+      center / var(--ArrowSize) var(--ArrowSize) no-repeat,
+    var(--ButtonFace);
+  transform: translateX(0);
+}
+
+.scrollbar button:first-child:active {
+  transform: translateX(-1px);
+}
+
+/* ===== RIGHT ARROW ===== */
+.scrollbar button:last-child {
+  background:
+    linear-gradient(-135deg, transparent 50%, var(--ArrowColor) 50%)
+      center / var(--ArrowSize) var(--ArrowSize) no-repeat,
+    linear-gradient(135deg, transparent 50%, var(--ArrowColor) 50%)
+      center / var(--ArrowSize) var(--ArrowSize) no-repeat,
+    var(--ButtonFace);
+}
+
+.scrollbar button:last-child:active {
+  transform: translateX(1px);
+}
+
+/* ===== TRACK ===== */
+.scrollbar-track {
+  flex: 1;
+  height: calc(var(--ScrollWidth) * 0.6);
+  background: #ddd;
+  position: relative;
+}
+
+/* THUMB */
+.scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #999;
+}
+
+/* ===== CONTROL PANEL ===== */
+.panel {
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h3>Scrollbar Arrow Playground</h3>
+
+<div class="panel">
+  <label>
+    ScrollWidth:
+    <input id="range" type="range" min="12" max="64" value="16">
+    <span id="val">16</span>px
+  </label>
+</div>
+
+<div class="scrollbar horizontal">
+  <button></button>
+
+  <div class="scrollbar-track">
+    <div class="scrollbar-thumb" style="left:30%; width:30%;"></div>
+  </div>
+
+  <button></button>
+</div>
+
+<script>
+const root = document.documentElement;
+const range = document.getElementById('range');
+const val = document.getElementById('val');
+
+function update() {
+  const v = range.value;
+  root.style.setProperty('--ScrollWidth', v + 'px');
+  val.textContent = v;
+}
+
+range.addEventListener('input', update);
+update();
+</script>
+
+</body>
+</html>
